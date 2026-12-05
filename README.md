@@ -192,6 +192,31 @@ every LineageOS feature flag falls back to its default. The authority is
 `vendor/lineage/vars/aosp_target_release` and
 `vendor/lineage/release/release_config_map.textproto`.
 
+## TB376FC (PRC) variant
+
+The Chinese Xiaoxin Pad Pro 13 / Xiaoxin AI Pad Pro 13, **TB376FC**, is the same
+`malbec` board and runs this build without cross-flashing ROW firmware, except for
+`region,country` in DTBs 17, 18 and 19 of `vendor_boot`: after selecting the DTB by
+`soc_id`, stock `abl` checks `/region,country` against the 3-byte region in `devinfo`
+(`PRC` vs `ROW`), and on a mismatch or missing property displays an error banner and
+powers off after 10 s (not a brick — hold volume-down at power-on to reach fastboot). A
+single `vendor_boot` therefore cannot boot both models.
+
+`tools/vendor_boot_region.py` rewrites `VENDOR_BOOT/dtb` inside the target-files
+archive (`ROW` ↔ `PRC`) from one compilation so `sign_target_files_apks` (or
+`add_img_to_target_files -a` for unsigned builds) and `ota_from_target_files` emit a
+matching `vendor_boot.img`, `vbmeta.img` (preserving verified boot), and sideloadable
+TB376FC OTA zip:
+
+```bash
+device/lenovo/malbec/tools/vendor_boot_region.py --region PRC \
+    lineage_malbec-target_files.zip lineage_malbec-target_files-TB376FC.zip
+```
+
+Note for factory TB376FC units: slot B ships with zeroed firmware partitions, so copy
+the firmware partitions A→B (`copy-partitions`) before your first A/B sideload (or
+flash slot A via fastboot) to avoid landing in EDL.
+
 ## Notes
 
 The device ships an unmodified Google GKI kernel; all hardware support arrives as
