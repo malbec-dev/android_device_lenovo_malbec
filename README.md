@@ -62,7 +62,7 @@ malbec/
 
 The table links to upstream device-tree and related repositories. The active
 `malbec.xml` manifest pins the device, kernel and vendor projects to
-`crDroid-17.0`. Google Apps are installed separately using NikGapps.
+`17.0`. Google Apps are installed separately using NikGapps.
 
 ## ⚠️ `breakfast malbec` cannot fetch these repos. Use the local manifest.
 
@@ -99,7 +99,7 @@ repo sync
 the current port's local-manifest workflow.
 
 The active `malbec.xml` fetches the device, kernel and proprietary vendor
-repositories from `malbec-dev` at revision `crDroid-17.0`. It does not fetch
+repositories from `malbec-dev` at revision `17.0`. It does not fetch
 Google Apps. `lineage.dependencies` still contains an obsolete
 `MindTheGapps/vendor_gapps` entry; it is not used by the local-manifest
 workflow.
@@ -195,10 +195,14 @@ every LineageOS feature flag falls back to its default. The authority is
 
 ## Notes
 
-The device ships an unmodified Google GKI kernel; all hardware support arrives as
-loadable modules, so nothing is built from kernel source. The prebuilt kernel
-image, the stock `dtbo` and the three module sets live in
-[`android_device_lenovo_malbec-kernel`](https://github.com/malbec-dev/android_device_lenovo_malbec-kernel).
+The device ships an unmodified Google GKI 2.0 kernel
+(`6.6.87-android15-8-gc2569c3b141c-ab13768703-4k`, `android15-6.6`, KMI
+generation 8, 4 KB pages, `ci.android.com` build `ab13768703`); all hardware
+support arrives via stock loadable kernel modules, so nothing is built from
+custom kernel source. The prebuilt GKI kernel image, the stock `dtbo`, and the
+three module sets live in
+[`android_device_lenovo_malbec-kernel`](https://github.com/malbec-dev/android_device_lenovo_malbec-kernel)
+(see its `README.md` for details and module provenance).
 
 Every partition in `AB_OTA_PARTITIONS` is rebuilt, `vendor`, `vendor_dlkm` and
 `odm` included — they are reassembled from extracted blobs rather than reused as
