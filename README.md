@@ -66,47 +66,20 @@ The table links to upstream device-tree and related repositories. The active
 
 ## ⚠️ `breakfast malbec` cannot fetch these repos. Use the local manifest.
 
-`lineage.dependencies` is the LineageOS-native mechanism and it **cannot** fetch
-a repository outside the LineageOS organisation.
-`vendor/lineage/build/tools/roomservice.py` hardcodes the org in two places:
-
-```
-:222   'name': f'LineageOS/{repo_name}'
-:327   git ls-remote https://:@github.com/LineageOS/<repo_name>
-```
-
-and the `remote` escape at `:226-233` applies only to `aosp-*` remotes; other
-remote names are ignored. So
-`"repository": "suddenBook/…"` is probed as `LineageOS/suddenBook/…`, returns no
-branches, and `:349` exits with *"Default revision lineage-23.2 not found …
-Bailing."*
-
-The branch name is a **separate** requirement and was also wrong until session 21
-— `roomservice.py:282-292` resolves an unspecified branch from the manifest
-default. Fixing that was necessary and not sufficient; the org prefix cannot be
-fixed from a device tree at all.
-
-**So:**
+For local development, run these commands from the root of an existing Android source tree:
 
 ```bash
-# From an existing malbec source tree. In a bare Lineage checkout, bootstrap
-# with work/malbec-local-manifest.xml or fetch this file by its raw URL first.
+mkdir -p .repo/local_manifests
 cp device/lenovo/malbec/malbec.xml .repo/local_manifests/malbec.xml
 repo sync
 ```
 
-`lineage.dependencies` is retained for reference only. It is not consumed by
-the current port's local-manifest workflow.
+The `malbec.xml` manifest fetches the device tree and its dependencies
+for local development.
 
-The active `malbec.xml` fetches the device, kernel and proprietary vendor
-repositories from `malbec-dev` at revision `17.0`. It does not fetch
-Google Apps. `lineage.dependencies` still contains an obsolete
-`MindTheGapps/vendor_gapps` entry; it is not used by the local-manifest
-workflow.
-
-`lineage.dependencies` is retained for reference only. It is not consumed by
-the current port's local-manifest workflow. Use `malbec.xml` to fetch the
-actual device, kernel and vendor repositories.
+For official crDroid builds, `crdroid.dependencies` defines the
+device-specific repositories and their target paths. It is consumed
+by crDroid's build infrastructure to fetch the required sources.
 
 ## Installing Google Apps
 
