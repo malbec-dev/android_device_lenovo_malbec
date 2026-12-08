@@ -664,13 +664,17 @@
     <integer name="config_screenBrightnessDoze">17</integer>
 
     <!-- ================================================================== -->
-    <!-- Folio cover: close to sleep, open to wake                          -->
+    <!-- Device-specific system_server services                             -->
     <!-- ================================================================== -->
 
-    <!-- The sensor DSP owns the cover switch, so a device-specific service
-         delivers its transitions to WindowManagerPolicy's normal lid path. -->
+    <!-- LidService: the sensor DSP owns the cover switch, so a device-specific
+         service delivers its transitions to WindowManagerPolicy's normal lid
+         path (close to sleep, open to wake).
+         StylusWakeService: watches Qi dock uevents and sends Lenovo's native
+         FE41 BLE GATT wake/sleep commands on magnetic dock transitions. -->
     <string-array name="config_deviceSpecificSystemServices" translatable="false">
         <item>org.lineageos.malbec.LidService</item>
+        <item>org.lineageos.malbec.StylusWakeService</item>
     </string-array>
     <bool name="config_lidControlsSleep">true</bool>
 

@@ -161,6 +161,7 @@ object Constants {
     const val PREF_PEN_LOST_WAKE = "pen_lost_wake"
     const val PREF_PEN_LAST_SEEN = "pen_last_seen"
     const val PREF_FOLIO_EVER_SEEN = "folio_ever_seen"
+    const val PREF_PEN_BUTTONS_EVER_SEEN = "pen_buttons_ever_seen"
 
     const val PREF_TOUCH_MODE = "touch_mode"
     const val PREF_GESTURE_WAKE = "gesture_wake"
@@ -254,6 +255,10 @@ object Constants {
      */
     const val PEN_VENDOR_ID = 0x17ef
     const val PEN_PRODUCT_ID = 0x617f
+    const val PEN_PRODUCT_ID_PRO_2 = 0x622e
+    val PEN_PRODUCT_IDS = setOf(PEN_PRODUCT_ID, PEN_PRODUCT_ID_PRO_2)
+    /** Pens with a verified vendor keylayout mapping BT side buttons to F13..F16. */
+    val PEN_BUTTON_PRODUCT_IDS = setOf(PEN_PRODUCT_ID)
 
     /** The folio keyboard, same vendor. Its capability table is stock's
      *  system/usr/kb-type-config/lenovo_keyboard.xml entry 17ef:62b2. */

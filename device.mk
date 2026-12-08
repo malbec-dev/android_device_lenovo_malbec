@@ -874,6 +874,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += malbec-lid-service
 PRODUCT_SYSTEM_SERVER_JARS += malbec-lid-service
 
+# Magnetic-dock stylus wake service (recovers sleeping BLE stylus on undock).
+PRODUCT_PACKAGES += malbec-stylus-service
+PRODUCT_SYSTEM_SERVER_JARS += malbec-stylus-service
+
 # Explicit default state replaces the previous fold-style cover configuration,
 # including in incremental builds that already installed that vendor XML.
 PRODUCT_COPY_FILES += \

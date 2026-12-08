@@ -206,6 +206,11 @@ class PenPresenceWatcher(
         sawConnected = true
         StylusMetadataTagger.tagBondedPens(context)
         prefs.edit().putLong(Constants.PREF_PEN_LAST_SEEN, System.currentTimeMillis()).apply()
+        if (StylusMetadataTagger.isButtonMappedPenConnected(context) ||
+            StylusMetadataTagger.hasBondedButtonMappedPen(context)
+        ) {
+            prefs.edit().putBoolean(Constants.PREF_PEN_BUTTONS_EVER_SEEN, true).apply()
+        }
     }
 
     private fun onDisconnected(device: BluetoothDevice?) {
