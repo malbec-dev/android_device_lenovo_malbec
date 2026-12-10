@@ -1,6 +1,6 @@
 [
   {
-    "repository": "crdroidandroid/android_device_lenovo_malbec-kernel",
+    "repository": "crdroidandroid/android_kernel_lenovo_malbec",
     "target_path": "device/lenovo/malbec-kernel"
   },
   {
